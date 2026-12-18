@@ -22,7 +22,6 @@ import io.github.miklires.mbadges.util.PluginScheduler;
 import io.github.miklires.mbadges.update.UpdateChecker;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
-import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -50,7 +49,6 @@ public final class MBadgesPlugin extends JavaPlugin {
             scheduler = new PluginScheduler(this);
             messages = new MessageService(this);
             registerCommands();
-            startMetrics();
             scheduler.async(this::initializeCore);
             getLogger().info("mBadges " + getPluginMeta().getVersion() + " is starting");
         } catch (RuntimeException exception) {
@@ -89,12 +87,6 @@ public final class MBadgesPlugin extends JavaPlugin {
 
     public boolean ready() {
         return ready && !stopping;
-    }
-
-    private void startMetrics() {
-        if (!getConfig().getBoolean("metrics.enabled", true)) return;
-        int id = Math.max(0, getConfig().getInt("metrics.bstats-id", 33353));
-        if (id > 0) new Metrics(this, id);
     }
 
     private void initializeCore() {

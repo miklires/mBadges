@@ -25,8 +25,6 @@ dependencies {
     compileOnly("org.xerial:sqlite-jdbc:3.47.1.0")
     compileOnly("com.mysql:mysql-connector-j:9.1.0")
     compileOnly("org.postgresql:postgresql:42.7.5")
-    implementation("org.bstats:bstats-bukkit:3.1.0")
-
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -41,7 +39,6 @@ tasks {
         archiveClassifier.set("")
         archiveFileName.set("mBadges-${project.version}.jar")
         mergeServiceFiles()
-        relocate("org.bstats", "io.github.miklires.mbadges.libs.bstats")
         exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
     }
 

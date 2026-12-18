@@ -13,7 +13,6 @@
   </p>
 
   <p>
-    <a href="https://bstats.org/plugin/bukkit/mBadges/33353"><img alt="bStats" src="https://img.shields.io/badge/bStats-33353-2F9BE6?style=for-the-badge"></a>
     <a href="https://github.com/miklires/mBadges/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/miklires/mBadges?style=for-the-badge"></a>
     <img alt="Java 25" src="https://img.shields.io/badge/Java-25-5382A1?style=for-the-badge">
   </p>
@@ -27,7 +26,7 @@
 - Displays equipped badges in the player list and, optionally, scoreboard nametags.
 - Supports SQLite, MySQL, and PostgreSQL without running database work on the server thread.
 - Provides PlaceholderAPI placeholders, a Java API with events, an authenticated REST API, and database polling for server networks.
-- Includes English and Russian messages, automatic config-default migration, bStats metrics, and update checks.
+- Includes English and Russian messages, and automatic config-default migration.
 
 ## Requirements
 
@@ -85,7 +84,7 @@ Use `EXTERNAL`, `ORAXEN`, or `ITEMSADDER` mode when another pack pipeline owns f
 
 | File | Purpose |
 |---|---|
-| `config.yml` | language, slots, display, expiry, sync, REST, metrics, and updates |
+| `config.yml` | language, slots, display, expiry, sync, and REST |
 | `badges.yml` | badge definitions, permissions, categories, and priorities |
 | `database.yml` | SQLite, MySQL, or PostgreSQL connection |
 | `resourcepack.yml` | pack generation, external mode, and delivery |
@@ -158,9 +157,9 @@ The optional REST service binds to localhost by default, requires a token of at 
 - Chat formatting is exposed through PlaceholderAPI and the Java renderer; mBadges does not replace a chat plugin.
 - Velocity is not required or supported because badges render on the backend server and client resource pack.
 
-## Telemetry and updates
+## Privacy
 
-mBadges uses [bStats plugin ID 33353](https://bstats.org/plugin/bukkit/mBadges/33353) for anonymous usage statistics. Disable collection with `metrics.enabled: false`. The update checker reads releases from [Modrinth](https://modrinth.com/project/mbadges) and can be disabled independently with `updates.enabled: false`.
+The plugin does not send usage telemetry to external services. The optional update check reads public Modrinth release metadata. It does not send server statistics or install updates. To turn it off, set `updates.enabled: false`.
 
 ## Build
 

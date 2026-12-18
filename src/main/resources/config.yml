@@ -34,10 +34,6 @@ rest-api:
     - "::1"
   requests-per-minute: 60
 
-metrics:
-  enabled: true
-  bstats-id: 33353
-
 updates:
   enabled: true
   modrinth-project-id: "mbadges"
