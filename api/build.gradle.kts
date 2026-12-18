@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.169-beta")
+    compileOnly("io.papermc.paper:paper-api:26.4.build.71-alpha")
 }
 
 tasks.jar {

@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.miklires"
-version = "1.0.2"
+version = "1.0.2-paper26.4-beta.1"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
@@ -19,7 +19,7 @@ repositories {
 
 dependencies {
     implementation(project(":api"))
-    compileOnly("io.papermc.paper:paper-api:26.3.build.169-beta")
+    compileOnly("io.papermc.paper:paper-api:26.4.build.71-alpha")
     compileOnly("me.clip:placeholderapi:2.12.3")
     compileOnly("com.zaxxer:HikariCP:6.2.1")
     compileOnly("org.xerial:sqlite-jdbc:3.47.1.0")
@@ -65,10 +65,10 @@ modrinth {
     projectId.set(System.getenv("MODRINTH_PROJECT_ID") ?: "")
     versionNumber.set(project.version.toString())
     versionName.set("mBadges ${project.version}")
-    versionType.set("release")
+    versionType.set("beta")
     uploadFile.set(tasks.shadowJar)
-    gameVersions.add("26.3")
-    loaders.addAll("paper", "purpur", "folia")
+    gameVersions.add("26.4")
+    loaders.add("paper")
     changelog.set(provider { file("CHANGELOG.md").readText() })
     syncBodyFrom.set(file("README.md").readText())
 }
